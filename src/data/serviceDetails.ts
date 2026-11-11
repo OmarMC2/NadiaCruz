@@ -40,7 +40,7 @@ export const details: Record<string, Detail> = {
       'Una ronda de dudas sobre las correcciones, por correo o videollamada breve.',
     ],
     pricing:
-      'El precio depende de la extensión (por cuartilla o por palabra), del estado del texto y del plazo. Para darte un precio cerrado, necesito ver el documento o una muestra de 5 a 10 páginas.',
+      'El precio depende de la extensión (por cuartilla o por palabra), del estado del texto y del plazo. Para darte un precio cerrado, necesito ver el documento o una muestra de hasta 3 páginas de un capítulo intermedio (no de la introducción, que suele estar más trabajada).',
     faq: [
       { q: '¿Cuál es la diferencia entre corrección de estilo y corrección ortotipográfica?', a: 'La ortotipográfica atiende errores de ortografía, puntuación y tipografía. La de estilo va más allá: mejora la claridad, la sintaxis, el léxico y la fluidez. En mis servicios de corrección de estilo siempre incluyo también la ortotipográfica.' },
       { q: '¿Cuánto tiempo tardas en corregir una tesis?', a: 'Depende de la extensión y del estado del texto. Como referencia, una tesis de licenciatura de unas 100 páginas suele tomar entre 7 y 10 días hábiles. Si tienes una fecha límite cercana, dímelo al pedir tu cotización y lo revisamos.' },

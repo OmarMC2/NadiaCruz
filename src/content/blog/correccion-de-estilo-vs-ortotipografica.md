@@ -50,4 +50,4 @@ Ninguna de las dos corrige problemas de fondo: una tesis que no se enuncia con c
 - **Corrección de estilo:** cuando el contenido está terminado y aprobado, pero quieres que se lea con claridad y sin errores. Es el caso más común en tesis y artículos.
 - **Asesoría estructural:** cuando tienes dudas sobre si tu argumento funciona, tu asesor te pidió «reestructurar» o una revista te devolvió el artículo con cambios mayores.
 
-Si no tienes claro qué necesitas, [envíame una muestra de tu texto](/contacto/) y te lo digo con honestidad antes de cotizar.
+Si no tienes claro qué necesitas, [envíame una muestra de hasta 3 páginas de un capítulo intermedio](/contacto/) y te lo digo con honestidad antes de cotizar.

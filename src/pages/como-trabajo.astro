@@ -5,6 +5,7 @@ import CTA from '../components/CTA.astro';
 const crumbs = [{ href: '/como-trabajo/', label: 'Cómo trabajo' }];
 const faq = [
   { q: '¿Cómo calculas el precio?', a: 'Según la extensión del texto, su estado y el plazo de entrega. Siempre te doy un precio cerrado antes de empezar, sin sorpresas.' },
+  { q: '¿Qué muestra debo enviar para cotizar?', a: 'Hasta 3 páginas de un capítulo intermedio de tu tesis o de tu artículo, no de la introducción. Es la parte que mejor refleja el estado real del texto.' },
   { q: '¿Cómo se paga?', a: 'Por transferencia bancaria o PayPal. En proyectos grandes, el pago puede dividirse en un anticipo del 50 % y el resto al entregar.' }, // PENDIENTE confirmar
   { q: '¿Emites factura?', a: 'Sí, puedo emitir factura (CFDI). Solicítala al aceptar la cotización.' }, // PENDIENTE confirmar
   { q: '¿Trabajas con estudiantes fuera de México?', a: 'Sí. Todo el proceso es en línea, así que trabajo con personas de cualquier país hispanohablante.' },
@@ -24,7 +25,7 @@ const schema = [{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEnti
       <p class="lead">Sabrás desde el principio cuánto cuesta, cuándo lo recibes y qué vas a recibir.</p>
       <div class="prose">
         <h2>1. Me envías tu texto</h2>
-        <p>Escríbeme desde el <a href="/contacto/">formulario de contacto</a> con lo básico: qué tipo de texto es, cuántas páginas tiene, qué servicio te interesa y para cuándo lo necesitas. Si puedes, adjunta el documento o una muestra de 5 a 10 páginas, junto con los lineamientos de tu institución o revista.</p>
+        <p>Escríbeme desde el <a href="/contacto/">formulario de contacto</a> con lo básico: qué tipo de texto es, cuántas páginas tiene, qué servicio te interesa y para cuándo lo necesitas. Adjunta el documento o una muestra de hasta 3 páginas de un capítulo intermedio (no de la introducción), junto con los lineamientos de tu institución o revista.</p>
         <h2>2. Recibes tu cotización</h2>
         <p>En menos de 24 horas hábiles te envío un precio cerrado y una fecha de entrega. Si aceptas, aparto tu lugar en mi agenda.</p>
         <h2>3. Trabajo tu documento</h2>

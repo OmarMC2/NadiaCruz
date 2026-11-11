@@ -26,7 +26,7 @@ Es el factor principal. No cuesta lo mismo una tesina de 40 páginas que una tes
 
 ### 2. Estado del texto
 
-Un borrador con muchos problemas de sintaxis requiere bastante más trabajo que un texto que ya pasó por varias revisiones. Por eso los correctores pedimos una muestra antes de cotizar.
+Un borrador con muchos problemas de sintaxis requiere bastante más trabajo que un texto que ya pasó por varias revisiones. Por eso los correctores pedimos una muestra antes de cotizar: en mi caso, hasta 3 páginas de un capítulo intermedio, no de la introducción, que suele estar más trabajada.
 
 ### 3. Tipo de servicio
 
@@ -55,4 +55,4 @@ Una cotización profesional debería responder todo esto por escrito.
 
 Una corrección apresurada o superficial puede dejar errores que tu jurado sí verá, o introducir cambios que alteren el sentido de tus ideas. Al comparar precios, compara también lo que incluye cada cotización.
 
-Si quieres saber cuánto costaría corregir tu texto, [envíame tu documento o una muestra](/contacto/) y te responderé con un precio cerrado en menos de 24 horas hábiles.
+Si quieres saber cuánto costaría corregir tu texto, [envíame tu documento o una muestra de hasta 3 páginas de un capítulo intermedio](/contacto/) y te responderé con un precio cerrado en menos de 24 horas hábiles.
