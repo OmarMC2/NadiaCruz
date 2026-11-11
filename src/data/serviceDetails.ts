@@ -151,7 +151,8 @@ export const details: Record<string, Detail> = {
       { name: 'Originalidad con acompañamiento', who: 'Si necesitas ayuda para resolver lo que salió', includes: 'Todo lo anterior, corrección de las citas y referencias señaladas, guía pasaje por pasaje de qué reescribir y videollamada de 30 minutos', prices: [['Hasta 10,000 palabras', '1,400'], ['Hasta 30,000 palabras', '2,200'], ['Hasta 100,000 palabras', '3,500']], delivery: '4 días hábiles' },
       { name: 'Prevalidación para revista', who: 'Si vas a enviar un artículo a una revista', includes: 'Reporte de iThenticate (la base que usan muchas revistas), interpretación y sugerencias', prices: [['Hasta 25,000 palabras', '3,200']], delivery: '3 días hábiles' },
     ],
-    packagesNote: 'Precios en pesos mexicanos, IVA aparte. 40 % de descuento si la contratas junto con la corrección de estilo. Re-verificación adicional: 400 MXN.',
+    // PENDIENTE: volver a indicar "IVA aparte" cuando Nadia emita facturas.
+    packagesNote: 'Precios en pesos mexicanos. 40 % de descuento si la contratas junto con la corrección de estilo. Re-verificación adicional: 400 MXN.',
     notice:
       'Este informe se elabora con herramientas comerciales de detección de similitud y de escritura generada por IA, interpretadas por una correctora profesional. Ninguna herramienta puede garantizar la ausencia total de plagio ni de uso de inteligencia artificial. Los resultados de IA son indicios probabilísticos, no pruebas, y pueden dar falsos positivos, sobre todo en textos académicos formales. Las bases de datos consultadas no son idénticas a las de Turnitin u otros sistemas institucionales, por lo que los porcentajes pueden diferir de los que obtenga su universidad o revista. Este informe es una herramienta de mejora para el autor y no constituye un dictamen oficial ni una certificación de originalidad.',
     faq: [
