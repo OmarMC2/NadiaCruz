@@ -6,10 +6,15 @@ import { site } from '../data/site';
 const crumbs = [{ href: '/sobre-mi/', label: 'Sobre mí' }];
 const schema = [{
   '@context': 'https://schema.org', '@type': 'ProfilePage',
-  mainEntity: { '@type': 'Person', '@id': `${site.url}/#nadia`, name: 'Nadia Cruz', jobTitle: 'Correctora de estilo académica', url: `${site.url}/sobre-mi/`, knowsAbout: ['Corrección de estilo', 'Redacción académica', 'Argumentación', 'Maquetación editorial', 'Normas APA'] },
+  mainEntity: { '@type': 'Person', '@id': `${site.url}/#nadia`, name: 'Nadia Cruz', jobTitle: 'Correctora de estilo académica', url: `${site.url}/sobre-mi/`, knowsAbout: ['Corrección de estilo', 'Redacción académica', 'Argumentación', 'Maquetación editorial', 'Normas APA'],
+    alumniOf: { '@type': 'CollegeOrUniversity', name: 'Universidad Nacional Autónoma de México (UNAM)', sameAs: 'https://www.unam.mx' },
+    hasCredential: [
+      { '@type': 'EducationalOccupationalCredential', credentialCategory: 'degree', name: 'Licenciatura en Lengua y Literaturas Hispánicas', recognizedBy: { '@type': 'CollegeOrUniversity', name: 'Facultad de Filosofía y Letras, UNAM' } },
+      { '@type': 'EducationalOccupationalCredential', credentialCategory: 'certificate', name: 'Diplomado en Producción Editorial', recognizedBy: { '@type': 'CollegeOrUniversity', name: 'Facultad de Artes y Diseño, UNAM' } },
+    ] },
 }];
 ---
-<Base title="Sobre mí: Nadia Cruz, correctora de estilo académica" description="Soy Nadia Cruz, correctora de estilo especializada en textos académicos. Ayudo a estudiantes e investigadores a presentar su trabajo con claridad y rigor." breadcrumbs={crumbs} schema={schema}>
+<Base title="Sobre mí: Nadia Cruz, correctora de estilo académica" description="Nadia Cruz, correctora de estilo académica formada en Letras Hispánicas en la UNAM. Corrijo tesis de licenciatura y maestría con claridad y rigor." breadcrumbs={crumbs} schema={schema}>
   <section class="section">
     <div class="wrap about">
       <div>
@@ -18,8 +23,14 @@ const schema = [{
         <h1>Hola, soy Nadia</h1>
         <div class="prose">
           <p class="lead">Soy correctora de estilo y me especializo en textos académicos: tesis, artículos, ensayos y libros de investigación.</p>
-          <!-- PENDIENTE: sustituir con la historia real de Nadia (formación, años de experiencia, áreas de especialidad, instituciones con las que ha colaborado). -->
-          <p>[Formación de Nadia: por ejemplo, licenciatura en Letras Hispánicas y diplomado en corrección de estilo por ______.]</p>
+          <p>Estudié Lengua y Literaturas Hispánicas en la Facultad de Filosofía y Letras de la UNAM y cursé el diplomado en Producción Editorial de la Facultad de Artes y Diseño, también de la UNAM.</p>
+          <p>Hice mi servicio social en la <cite>Revista Digital Universitaria</cite> (RDU) de la UNAM, una revista de divulgación, donde trabajé como asistente y participé en la revisión de artículos antes de su publicación. Desde entonces llevo años corrigiendo tesis de licenciatura y maestría.</p>
+          <ul class="checklist creds" aria-label="Formación y experiencia">
+            <li><strong>Lengua y Literaturas Hispánicas</strong>, Facultad de Filosofía y Letras, UNAM</li>
+            <li><strong>Diplomado en Producción Editorial</strong>, Facultad de Artes y Diseño, UNAM</li>
+            <li><strong>Asistente en la Revista Digital Universitaria</strong> (RDU) de la UNAM</li>
+            <li><strong>Años de experiencia</strong> corrigiendo tesis de licenciatura y maestría</li>
+          </ul>
           <p>Conozco de cerca lo que implica escribir una investigación: las exigencias de los sinodales, los dictámenes de las revistas y la presión de los plazos. Por eso mi trabajo no se limita a corregir errores. Me importa que tu texto se entienda, que tu argumento avance y que el documento final refleje la seriedad de tu investigación.</p>
           <h2>Cómo entiendo mi trabajo</h2>
           <ul>
@@ -28,8 +39,7 @@ const schema = [{
             <li><strong>Rigor.</strong> Sigo la normativa de la Real Academia Española, las normas de citación que te pidan y los lineamientos de tu institución.</li>
             <li><strong>Honestidad.</strong> Si veo que tu texto necesita otra cosa, te lo digo antes de cobrarte por algo que no te sirve.</li>
           </ul>
-          <h2>Áreas en las que trabajo con más frecuencia</h2>
-          <p>[PENDIENTE: por ejemplo, ciencias sociales, humanidades, educación, ciencias de la salud.]</p>
+          <!-- PENDIENTE: sección «Áreas en las que trabajo con más frecuencia» (p. ej., ciencias sociales, humanidades, educación). Añadir cuando Nadia las confirme. -->
         </div>
       </div>
       <figure class="photo">
@@ -43,5 +53,7 @@ const schema = [{
   .about { display: grid; gap: 3rem; }
   @media (min-width: 60rem) { .about { grid-template-columns: 1.4fr 1fr; align-items: start; } .photo { position: sticky; top: 6rem; } }
   .photo { margin: 0; }
+  .creds { margin: 1.6rem 0 2rem; padding: 1.3rem 1.5rem; background: var(--paper-2); border: 1px solid var(--rule); border-left: 3px solid var(--accent); border-radius: 6px; font-size: 1.02rem; }
+  .creds li:last-child { margin-bottom: 0; }
   .photo__ph { aspect-ratio: 4/5; background: var(--paper-2); border: 1px dashed #cbbfa8; border-radius: var(--radius); display: grid; place-items: center; text-align: center; color: var(--ink-2); font-size: .95rem; }
 </style>
