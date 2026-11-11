@@ -5,6 +5,7 @@ seoTitle: 'Corrección de estilo vs. ortotipográfica: diferencias'
 date: 2026-11-05
 category: 'Corrección'
 service: 'correccion-de-estilo-academica'
+glyph: '¶'
 ---
 
 Cuando buscas a alguien que revise tu tesis, aparecen términos como *corrección de estilo*, *corrección ortotipográfica*, *revisión* o *edición*. Aunque se usan como sinónimos, no son lo mismo. Saber la diferencia te ayuda a pedir (y pagar) exactamente lo que necesitas.

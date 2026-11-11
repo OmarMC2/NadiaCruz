@@ -1,0 +1,28 @@
+---
+// Portada tipográfica de un artículo: hoja rayada con línea de margen, categoría y un signo grande.
+import { coverFor, type Post } from '../utils/blog';
+interface Props { post: Post; size?: 'sm' | 'lg' }
+const { post, size = 'sm' } = Astro.props;
+const c = coverFor(post);
+---
+<div class={`cover cover--${size}`} style={`--c-bg:${c.bg};--c-ink:${c.ink}`} aria-hidden="true">
+  <span class="cover__cat">{post.data.category}</span>
+  <span class="cover__glyph">{c.glyph}</span>
+</div>
+<style>
+  .cover {
+    position: relative; overflow: hidden; border-radius: var(--radius); background-color: var(--c-bg); color: var(--c-ink);
+    background-image:
+      linear-gradient(to right, transparent calc(2.2rem - 1px), color-mix(in srgb, var(--c-ink) 35%, transparent) calc(2.2rem - 1px), color-mix(in srgb, var(--c-ink) 35%, transparent) 2.2rem, transparent 2.2rem),
+      repeating-linear-gradient(to bottom, transparent 0 27px, color-mix(in srgb, var(--c-ink) 14%, transparent) 27px 28px);
+    display: flex; flex-direction: column; justify-content: space-between; padding: 1rem 1.2rem 0 3rem;
+  }
+  .cover--sm { aspect-ratio: 16 / 10; }
+  .cover--lg { aspect-ratio: 4 / 3; padding: 1.4rem 1.6rem 0 3.4rem; }
+  .cover__cat { font: 600 .72rem/1.2 var(--sans); letter-spacing: .14em; text-transform: uppercase; opacity: .9; }
+  .cover__glyph {
+    align-self: flex-end; font-family: var(--serif); font-style: italic; font-weight: 400; line-height: 1;
+    font-size: clamp(4rem, 9vw, 6.5rem); padding: 0 .1em .12em .2em; font-variation-settings: 'opsz' 144;
+  }
+  .cover--lg .cover__glyph { font-size: clamp(5rem, 13vw, 9.5rem); }
+</style>

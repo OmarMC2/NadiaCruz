@@ -4,6 +4,8 @@ import ProofSample from '../components/ProofSample.astro';
 import CTA from '../components/CTA.astro';
 import { site, services } from '../data/site';
 import { getCollection } from 'astro:content';
+import BlogCover from '../components/BlogCover.astro';
+import { readingTime } from '../utils/blog';
 const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort((a, b) => +b.data.date - +a.data.date).slice(0, 3);
 const fmt = new Intl.DateTimeFormat('es-MX', { dateStyle: 'long' });
 const schema = [{ '@context': 'https://schema.org', '@type': 'WebSite', name: 'Nadia Cruz', url: site.url, inLanguage: 'es-MX' }];
@@ -85,8 +87,9 @@ const schema = [{ '@context': 'https://schema.org', '@type': 'WebSite', name: 'N
         <h2 id="blog">Recursos para escribir mejor tu tesis</h2>
         <div class="grid grid--3" style="margin-top:2rem">
           {posts.map((p) => (
-            <article class="card card--link">
-              <p class="meta"><time datetime={p.data.date.toISOString()}>{fmt.format(p.data.date)}</time></p>
+            <article class="card card--link bcard">
+              <BlogCover post={p} />
+              <p class="meta"><time datetime={p.data.date.toISOString()}>{fmt.format(p.data.date)}</time> · {readingTime(p)} min de lectura</p>
               <h3><a href={`/blog/${p.id}/`}>{p.data.title}</a></h3>
               <p>{p.data.description}</p>
             </article>
@@ -108,6 +111,9 @@ const schema = [{ '@context': 'https://schema.org', '@type': 'WebSite', name: 'N
   .num { font-family: var(--serif); font-size: 2rem; color: var(--accent); margin-bottom: .5rem; line-height: 1; }
   .more { font-weight: 600; color: var(--accent-ink); font-size: .95rem; }
   .meta { font-size: .9rem; color: var(--ink-2); margin-bottom: .5rem; }
+  .bcard { padding: 1rem 1rem 1.4rem; }
+  .bcard .meta { margin-top: 1rem; }
+  .bcard .meta, .bcard h3, .bcard > p { padding-inline: .4rem; }
   .big li { margin-bottom: 1.1rem; }
   .steps { list-style: none; padding: 0; margin: 2rem 0; display: grid; gap: 1.5rem; counter-reset: s; }
   @media (min-width: 52rem) { .steps { grid-template-columns: repeat(4, 1fr); } }

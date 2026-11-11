@@ -4,6 +4,8 @@ import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import CTA from '../../components/CTA.astro';
 import { getCollection, render } from 'astro:content';
 import { services, site } from '../../data/site';
+import BlogCover from '../../components/BlogCover.astro';
+import { sortedPosts, readingTime } from '../../utils/blog';
 
 export async function getStaticPaths() {
   const posts = await getCollection('blog', ({ data }) => !data.draft);
@@ -23,6 +25,7 @@ const schema = [{
   publisher: { '@id': `${site.url}/#negocio` },
 }];
 const toc = headings.filter((h) => h.depth === 2);
+const more = (await sortedPosts(getCollection)).filter((p) => p.id !== post.id).slice(0, 2);
 ---
 <Base title={post.data.seoTitle ?? post.data.title} description={post.data.description} type="article" published={post.data.date} breadcrumbs={crumbs} schema={schema}>
   <article class="section">
@@ -30,7 +33,8 @@ const toc = headings.filter((h) => h.depth === 2);
       <Breadcrumbs items={crumbs} />
       <p class="eyebrow">{post.data.category}</p>
       <h1>{post.data.title}</h1>
-      <p class="byline">Por <a href="/sobre-mi/">Nadia Cruz</a> · <time datetime={post.data.date.toISOString()}>{fmt.format(post.data.date)}</time></p>
+      <p class="byline">Por <a href="/sobre-mi/">Nadia Cruz</a> · <time datetime={post.data.date.toISOString()}>{fmt.format(post.data.date)}</time> · {readingTime(post)} min de lectura</p>
+      <div class="hero-cover"><BlogCover post={post} size="lg" /></div>
       {toc.length > 2 && (
         <nav class="toc" aria-label="En este artículo">
           <p>En este artículo</p>
@@ -45,6 +49,20 @@ const toc = headings.filter((h) => h.depth === 2);
           <p>{related.summary}</p>
         </aside>
       )}
+      {more.length > 0 && (
+        <section class="more-posts" aria-labelledby="sigue-leyendo">
+          <h2 id="sigue-leyendo">Sigue leyendo</h2>
+          <div class="grid grid--2">
+            {more.map((p) => (
+              <article class="card card--link mcard">
+                <BlogCover post={p} />
+                <h3><a href={`/blog/${p.id}/`}>{p.data.title}</a></h3>
+                <p class="mmeta">{readingTime(p)} min de lectura</p>
+              </article>
+            ))}
+          </div>
+        </section>
+      )}
     </div>
   </article>
   <CTA />
@@ -54,7 +72,14 @@ const toc = headings.filter((h) => h.depth === 2);
   .toc { background: var(--paper-2); border-radius: var(--radius); padding: 1.2rem 1.5rem; margin-bottom: 2.5rem; font-size: 1rem; }
   .toc p { font-weight: 600; margin-bottom: .5rem; }
   .toc ol { margin: 0; padding-left: 1.2rem; display: grid; gap: .3rem; }
+  .hero-cover { margin-bottom: 2.5rem; }
+  .hero-cover :global(.cover--lg) { aspect-ratio: 16 / 7; }
   .related { margin-top: 3rem; }
+  .more-posts { margin-top: 3.5rem; padding-top: 2.5rem; border-top: 1px solid var(--rule); }
+  .more-posts > h2 { font-size: 1.6rem; }
+  .mcard { padding: 1rem 1rem 1.2rem; }
+  .mcard h3 { font-size: 1.15rem; margin: 1rem .3rem .4rem; }
+  .mmeta { font-size: .9rem; color: var(--ink-2); margin: 0 .3rem; }
   .related h2 { font-size: 1.4rem; }
   .related h2 a { color: inherit; }
 </style>

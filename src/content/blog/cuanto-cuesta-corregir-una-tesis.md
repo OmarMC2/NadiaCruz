@@ -4,6 +4,7 @@ description: 'Los factores que determinan el precio de la corrección de estilo 
 date: 2026-10-29
 category: 'Tesis'
 service: 'correccion-de-estilo-academica'
+glyph: '$'
 ---
 
 Es probablemente la primera pregunta que te haces al buscar quién revise tu tesis. La respuesta honesta es: *depende*. Pero depende de factores concretos que puedes conocer de antemano, y así sabrás si una cotización es razonable.

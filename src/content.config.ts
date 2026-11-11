@@ -12,6 +12,8 @@ const blog = defineCollection({
     updated: z.coerce.date().optional(),
     category: z.string().default('Escritura académica'),
     service: z.string().optional(), // slug del servicio relacionado, para enlazado interno
+    glyph: z.string().max(3).optional(), // signo de la portada; si falta, se usa el de la categoría
+    featured: z.boolean().default(false), // artículo destacado en /blog/
     draft: z.boolean().default(false),
   }),
 });

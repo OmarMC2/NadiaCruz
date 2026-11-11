@@ -5,6 +5,8 @@ seoTitle: '12 errores de redacción frecuentes en tesis'
 date: 2026-11-10
 category: 'Redacción académica'
 service: 'correccion-de-estilo-academica'
+glyph: '✓'
+featured: true
 ---
 
 Después de meses de investigación, es difícil ver los errores de tu propio texto. Estos son los que aparecen con más frecuencia en tesis y artículos académicos en español. Si los revisas antes de entregar, tu documento ganará claridad de inmediato.

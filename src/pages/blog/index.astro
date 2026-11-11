@@ -1,35 +1,85 @@
 ---
 import Base from '../../layouts/Base.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import BlogCover from '../../components/BlogCover.astro';
 import { getCollection } from 'astro:content';
-const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort((a, b) => +b.data.date - +a.data.date);
-const fmt = new Intl.DateTimeFormat('es-MX', { dateStyle: 'long' });
+import { sortedPosts, readingTime, dateFmt } from '../../utils/blog';
+const posts = await sortedPosts(getCollection);
+const featured = posts.find((p) => p.data.featured) ?? posts[0];
+const rest = posts.filter((p) => p !== featured);
+const topics = [...posts.reduce((m, p) => m.set(p.data.category, (m.get(p.data.category) ?? 0) + 1), new Map<string, number>())];
 const crumbs = [{ href: '/blog/', label: 'Blog' }];
 ---
 <Base title="Blog de escritura académica para tesis" description="Consejos prácticos para escribir, corregir y presentar tu tesis o artículo académico: errores frecuentes, normas de estilo, estructura y formato." breadcrumbs={crumbs}>
-  <section class="section">
+  <section class="section blog">
     <div class="wrap">
       <Breadcrumbs items={crumbs} />
       <span class="eyebrow">Blog</span>
-      <h1>Escribir mejor tu investigación</h1>
+      <h1>Escribir mejor tu <em>investigación</em></h1>
       <p class="lead">Guías prácticas sobre redacción académica, corrección y formato, sin tecnicismos innecesarios.</p>
-      <div class="posts">
-        {posts.map((p) => (
-          <article class="post">
-            <p class="meta">{p.data.category} · <time datetime={p.data.date.toISOString()}>{fmt.format(p.data.date)}</time></p>
-            <h2><a href={`/blog/${p.id}/`}>{p.data.title}</a></h2>
-            <p>{p.data.description}</p>
-          </article>
-        ))}
-      </div>
+      <ul class="topics" aria-label="Temas">
+        {topics.map(([t, n]) => <li><span>{t}</span> <span class="count">{n}</span></li>)}
+      </ul>
+
+      {featured && (
+        <article class="featured">
+          <a class="featured__cover" href={`/blog/${featured.id}/`} tabindex="-1" aria-hidden="true"><BlogCover post={featured} size="lg" /></a>
+          <div class="featured__body">
+            <p class="badge">Destacado</p>
+            <h2><a href={`/blog/${featured.id}/`}>{featured.data.title}</a></h2>
+            <p class="meta"><time datetime={featured.data.date.toISOString()}>{dateFmt.format(featured.data.date)}</time> · {readingTime(featured)} min de lectura</p>
+            <p>{featured.data.description}</p>
+            <a class="more" href={`/blog/${featured.id}/`}>Leer artículo →</a>
+          </div>
+        </article>
+      )}
+
+      {rest.length > 0 && (
+        <div class={`grid ${rest.length === 2 ? 'grid--2' : 'grid--3'} cards`}>
+          {rest.map((p) => (
+            <article class="card card--link pcard">
+              <BlogCover post={p} />
+              <p class="meta">{p.data.category} · {readingTime(p)} min de lectura</p>
+              <h3><a href={`/blog/${p.id}/`}>{p.data.title}</a></h3>
+              <p>{p.data.description}</p>
+            </article>
+          ))}
+        </div>
+      )}
+
+      <aside class="ask">
+        <div>
+          <h2>¿Tienes una duda de redacción?</h2>
+          <p>Escríbeme: puede convertirse en el próximo artículo, o te ayudo directamente con tu texto.</p>
+        </div>
+        <a class="btn btn--light" href="/contacto/">Escríbeme</a>
+      </aside>
     </div>
   </section>
 </Base>
 <style>
-  .posts { margin-top: 2.5rem; }
-  .post { padding-block: 2rem; border-top: 1px solid var(--rule); max-width: 46rem; }
-  .post h2 { font-size: 1.7rem; margin-bottom: .4rem; }
-  .post h2 a { color: inherit; text-decoration: none; }
-  .post h2 a:hover { color: var(--accent); }
-  .meta { font-size: .9rem; color: var(--ink-2); margin-bottom: .4rem; }
+  h1 em { font-style: italic; color: var(--accent); }
+  .topics { list-style: none; padding: 0; margin: 1.8rem 0 0; display: flex; flex-wrap: wrap; gap: .5rem; }
+  .topics li { border: 1px solid var(--rule); background: #fffdf9; border-radius: 999px; padding: .35rem .9rem; font-size: .92rem; }
+  .count { display: inline-grid; place-items: center; min-width: 1.4rem; height: 1.4rem; margin-left: .3rem; border-radius: 999px; background: var(--paper-2); color: var(--accent-ink); font-size: .78rem; font-weight: 600; }
+  .featured { display: grid; gap: 1.5rem 3rem; margin-top: 3rem; padding: 1.2rem; background: #fffdf9; border: 1px solid var(--rule); border-radius: calc(var(--radius) + 4px); }
+  @media (min-width: 52rem) { .featured { grid-template-columns: 1fr 1.1fr; align-items: center; padding: 1.5rem; } }
+  .featured__cover { display: block; text-decoration: none; }
+  .featured__body { padding: .4rem .6rem 1rem; min-width: 0; }
+  .featured h2 { font-size: clamp(1.6rem, 3.2vw, 2.3rem); margin-bottom: .5rem; }
+  .featured h2 a { color: inherit; text-decoration: none; }
+  .featured h2 a:hover { color: var(--accent); }
+  .badge { display: inline-block; background: var(--accent); color: #fff; font: 600 .72rem/1 var(--sans); letter-spacing: .12em; text-transform: uppercase; padding: .45rem .7rem; border-radius: 999px; margin-bottom: 1rem; }
+  .meta { font-size: .9rem; color: var(--ink-2); margin-bottom: .6rem; }
+  .more { font-weight: 600; text-decoration: none; }
+  .cards { margin-top: 2rem; }
+  .pcard { padding: 1rem 1rem 1.4rem; }
+  .pcard .meta { margin-top: 1rem; }
+  .pcard h3, .pcard > p { padding-inline: .4rem; }
+  .pcard .meta { padding-inline: .4rem; }
+  .ask { margin-top: 3.5rem; background: var(--ink); color: #e6e8ee; border-radius: calc(var(--radius) + 4px); padding: clamp(1.6rem, 4vw, 2.6rem); display: flex; flex-wrap: wrap; gap: 1.2rem 2rem; align-items: center; justify-content: space-between; }
+  .ask h2 { color: #fff; font-size: clamp(1.4rem, 2.6vw, 1.9rem); margin-bottom: .4rem; }
+  .ask p { margin: 0; max-width: 34rem; }
+  .btn--light { background: #fff; border-color: #fff; color: var(--ink); }
+  .btn--light:hover { background: var(--paper-2); border-color: var(--paper-2); color: var(--ink); }
 </style>
