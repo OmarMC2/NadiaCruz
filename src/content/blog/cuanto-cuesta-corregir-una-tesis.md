@@ -38,7 +38,7 @@ Un plazo urgente implica reorganizar la agenda y, normalmente, un cargo adiciona
 
 ### 5. Complejidad técnica
 
-Tablas, fórmulas, terminología muy especializada o un volumen grande de referencias por revisar aumentan el tiempo de trabajo.
+Tablas, fórmulas, terminología muy especializada o un volumen grande de referencias por revisar aumentan el tiempo de trabajo. Por eso, la revisión de figuras y tablas suele cotizarse aparte.
 
 ## Qué preguntar antes de contratar
 
