@@ -24,6 +24,8 @@ body {
 img, svg { max-width: 100%; height: auto; display: block; }
 a { color: var(--accent-ink); text-underline-offset: .18em; text-decoration-thickness: 1px; }
 a:hover { color: var(--accent); }
+::selection { background: var(--accent); color: #fff; }   /* texto seleccionado con el verde de la marca */
+:is(.footer, .ask) ::selection { background: #8cc4b6; color: var(--ink); }   /* en bloques oscuros, verde claro */
 :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
 h1,h2,h3,h4 { font-family: var(--serif); font-weight: 500; line-height: 1.15; letter-spacing: -.01em; margin: 0 0 .6em; font-variation-settings: 'opsz' 96; }
 h1 { font-size: clamp(2.3rem, 5.5vw, 3.9rem); }
