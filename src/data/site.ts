@@ -56,7 +56,7 @@ export const services = [
     lead: 'Un documento impecable, listo para imprimir o enviar.',
     summary:
       'Doy formato profesional a tu documento según los lineamientos de tu universidad, revista o editorial: estilos, índices, tablas, figuras, notas y referencias. Te entrego el archivo final; la impresión y la publicación corren por tu cuenta.',
-    for: ['Tesis con lineamientos institucionales', 'Artículos con plantilla de revista', 'Libros y memorias académicas (interiores)', 'Documentos en Word o LaTeX* (*PENDIENTE confirmar)'],
+    for: ['Tesis con lineamientos institucionales', 'Artículos con plantilla de revista', 'Libros y memorias académicas (interiores)', 'Documentos en Google Docs, Word u OpenDocument'],
   },
   {
     slug: 'revision-de-plagio-e-ia',

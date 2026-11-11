@@ -36,7 +36,7 @@ npm run build    # genera dist/
 2. Correo, WhatsApp y ciudad en `src/data/site.ts`.
 3. Formulario: crear cuenta gratuita en web3forms.com con el correo de Nadia y pegar la clave en `formKey`.
 4. Sobre mí: biografía real, formación, áreas de especialidad y foto vertical (4:5).
-5. Confirmar: formas de pago, si emite factura (CFDI), plazos tipo, si maqueta en LaTeX, estilos de citación que domina.
+5. Confirmar: formas de pago, si emite factura (CFDI), plazos tipo, estilos de citación que domina.
 6. Aviso de privacidad: nombre completo y fecha; revisión legal.
 7. Revisión de plagio e IA: contratar Copyleaks y GPTZero, desactivar el guardado de documentos y confirmar créditos antes de anunciar el servicio.
 8. Analítica: activar Plausible o Umami en `site.analytics` (`src/data/site.ts`) y marcar `/gracias/` como objetivo de conversión.

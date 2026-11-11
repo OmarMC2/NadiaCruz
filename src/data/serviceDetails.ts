@@ -104,7 +104,7 @@ export const details: Record<string, Detail> = {
       'No corrijo el texto durante la maquetación (te recomiendo hacer la corrección antes; ambos servicios pueden combinarse).',
     ],
     deliverables: [
-      'Documento editable (Word u otro formato acordado) con estilos configurados.',
+      'Documento editable con estilos configurados, en Google Docs, Word u OpenDocument, según prefieras.',
       'PDF final con fuentes incrustadas, listo para imprimir o enviar.',
       'Una ronda de ajustes tras tu revisión.',
     ],
