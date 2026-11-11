@@ -62,7 +62,7 @@ export const services = [
     slug: 'revision-de-plagio-e-ia',
     short: 'Revisión de plagio e IA',
     title: 'Revisión de plagio y uso de IA',
-    lead: 'Descubre qué verá tu universidad o tu revista antes de que entregues tu texto.',
+    lead: 'Entrega con la tranquilidad de saber qué verá tu universidad o tu revista.',
     summary:
       'Analizo tu texto con herramientas profesionales de similitud y de detección de IA, y te entrego un informe interpretado: qué coincidencias son citas correctas, cuáles requieren atención y qué corregir.',
     for: ['Tesis antes de entregarla a tu universidad', 'Artículos antes de enviarlos a una revista', 'Ensayos y trabajos finales', 'Autores que quieren entregar con tranquilidad'],
