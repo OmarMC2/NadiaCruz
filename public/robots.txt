@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /gracias/
+
+Sitemap: https://www.nadiacruz.mx/sitemap-index.xml

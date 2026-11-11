@@ -1,0 +1,21 @@
+---
+// Monograma: la N de Nadia con el signo de inserción (‸) del corrector.
+const { size = 40 } = Astro.props;
+---
+<span class="logo">
+  <svg width={size} height={size} viewBox="0 0 64 64" aria-hidden="true">
+    <rect width="64" height="64" rx="14" fill="#1d2433" />
+    <path d="M17 46V18h4.2L39 39.6V18h4v28h-4.1L21 24.3V46z" fill="#faf7f1" />
+    <path d="M41 52l6-9 6 9" fill="none" stroke="#8cc4b6" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" />
+  </svg>
+  <span class="logo__text">
+    <span class="logo__name">Nadia Cruz</span>
+    <span class="logo__role">Corrección de estilo académica</span>
+  </span>
+</span>
+<style>
+  .logo { display: inline-flex; align-items: center; gap: .7rem; }
+  .logo__text { display: grid; line-height: 1.1; }
+  .logo__name { font-family: var(--serif); font-size: 1.35rem; font-weight: 500; color: var(--ink); }
+  .logo__role { font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-2); }
+</style>

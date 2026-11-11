@@ -1,0 +1,22 @@
+---
+// Muestra visual de corrección: el elemento distintivo de la marca.
+---
+<figure class="proof" aria-label="Ejemplo de un párrafo corregido">
+  <div class="proof__sheet">
+    <p class="proof__label">Capítulo 2 · Marco teórico</p>
+    <p>
+      <span class="mark-del">En base a</span> <span class="mark-ins">Con base en</span> lo expuesto por Bourdieu,
+      el capital cultural <span class="mark-del">es algo que</span> <span class="mark-ins">se</span> transmite de forma desigual<span class="mark-del">, y esto</span><span class="mark-ins">; esta desigualdad</span>{" "}
+      explica <span class="mark-del">porque</span> <span class="mark-ins">por qué</span> el rendimiento escolar varía según el origen social.
+    </p>
+    <p class="proof__note"><span aria-hidden="true">✎</span> Falta un argumento que vincule esta idea con tu pregunta de investigación. Sugerencia: añade un párrafo puente antes del apartado 2.3.</p>
+  </div>
+  <figcaption>Corrección de estilo + comentario estructural con control de cambios.</figcaption>
+</figure>
+<style>
+  .proof { margin: 0; }
+  .proof__sheet { background: #fffdf9; border: 1px solid var(--rule); border-radius: 6px; padding: 2rem 1.8rem; box-shadow: 0 1px 0 var(--rule), 0 24px 48px -24px rgb(29 36 51 / .25); font-family: var(--serif); font-size: 1.08rem; line-height: 1.85; transform: rotate(-.6deg); }
+  .proof__label { font: 600 .72rem/1 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--ink-2); margin-bottom: 1rem; }
+  .proof__note { font: italic 400 .98rem/1.5 var(--sans); color: var(--accent-ink); border-left: 2px solid var(--accent); padding-left: .8rem; margin: 1.2rem 0 0; }
+  figcaption { font-size: .85rem; color: var(--ink-2); margin-top: 1rem; text-align: center; }
+</style>

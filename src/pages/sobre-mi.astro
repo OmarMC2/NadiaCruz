@@ -1,0 +1,47 @@
+---
+import Base from '../layouts/Base.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import CTA from '../components/CTA.astro';
+import { site } from '../data/site';
+const crumbs = [{ href: '/sobre-mi/', label: 'Sobre mí' }];
+const schema = [{
+  '@context': 'https://schema.org', '@type': 'ProfilePage',
+  mainEntity: { '@type': 'Person', '@id': `${site.url}/#nadia`, name: 'Nadia Cruz', jobTitle: 'Correctora de estilo académica', url: `${site.url}/sobre-mi/`, knowsAbout: ['Corrección de estilo', 'Redacción académica', 'Argumentación', 'Maquetación editorial', 'Normas APA'] },
+}];
+---
+<Base title="Sobre mí: Nadia Cruz, correctora de estilo académica" description="Soy Nadia Cruz, correctora de estilo especializada en textos académicos. Ayudo a estudiantes e investigadores a presentar su trabajo con claridad y rigor." breadcrumbs={crumbs} schema={schema}>
+  <section class="section">
+    <div class="wrap about">
+      <div>
+        <Breadcrumbs items={crumbs} />
+        <span class="eyebrow">Sobre mí</span>
+        <h1>Hola, soy Nadia</h1>
+        <div class="prose">
+          <p class="lead">Soy correctora de estilo y me especializo en textos académicos: tesis, artículos, ensayos y libros de investigación.</p>
+          <!-- PENDIENTE: sustituir con la historia real de Nadia (formación, años de experiencia, áreas de especialidad, instituciones con las que ha colaborado). -->
+          <p>[Formación de Nadia: por ejemplo, licenciatura en Letras Hispánicas y diplomado en corrección de estilo por ______.]</p>
+          <p>Conozco de cerca lo que implica escribir una investigación: las exigencias de los sinodales, los dictámenes de las revistas y la presión de los plazos. Por eso mi trabajo no se limita a corregir errores. Me importa que tu texto se entienda, que tu argumento avance y que el documento final refleje la seriedad de tu investigación.</p>
+          <h2>Cómo entiendo mi trabajo</h2>
+          <ul>
+            <li><strong>Tu voz primero.</strong> Corregir no es reescribir. Mi objetivo es que tu texto suene a ti, con mayor claridad.</li>
+            <li><strong>Transparencia.</strong> Ves cada cambio y su motivo, y la última palabra siempre es tuya.</li>
+            <li><strong>Rigor.</strong> Sigo la normativa de la Real Academia Española, las normas de citación que te pidan y los lineamientos de tu institución.</li>
+            <li><strong>Honestidad.</strong> Si veo que tu texto necesita otra cosa, te lo digo antes de cobrarte por algo que no te sirve.</li>
+          </ul>
+          <h2>Áreas en las que trabajo con más frecuencia</h2>
+          <p>[PENDIENTE: por ejemplo, ciencias sociales, humanidades, educación, ciencias de la salud.]</p>
+        </div>
+      </div>
+      <figure class="photo">
+        <div class="photo__ph" role="img" aria-label="Espacio para la fotografía de Nadia Cruz"><span>Foto de Nadia<br />(formato vertical 4:5)</span></div>
+      </figure>
+    </div>
+  </section>
+  <CTA title="¿Trabajamos juntas en tu texto?" />
+</Base>
+<style>
+  .about { display: grid; gap: 3rem; }
+  @media (min-width: 60rem) { .about { grid-template-columns: 1.4fr 1fr; align-items: start; } .photo { position: sticky; top: 6rem; } }
+  .photo { margin: 0; }
+  .photo__ph { aspect-ratio: 4/5; background: var(--paper-2); border: 1px dashed #cbbfa8; border-radius: var(--radius); display: grid; place-items: center; text-align: center; color: var(--ink-2); font-size: .95rem; }
+</style>

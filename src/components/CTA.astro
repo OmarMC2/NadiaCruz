@@ -1,0 +1,14 @@
+---
+const { title = '¿Tienes un texto que necesita una segunda mirada?', text = 'Envíame tu documento o una muestra y te respondo con una cotización sin compromiso en menos de 24 horas hábiles.' } = Astro.props;
+---
+<section class="section cta">
+  <div class="narrow" style="text-align:center">
+    <h2>{title}</h2>
+    <p class="lead" style="margin-inline:auto">{text}</p>
+    <div class="actions" style="justify-content:center">
+      <a href="/contacto/" class="btn btn--primary">Pide tu cotización</a>
+      <a href="/como-trabajo/" class="btn">Cómo trabajo</a>
+    </div>
+  </div>
+</section>
+<style>.cta { background: var(--paper-2); border-top: 1px solid var(--rule); }</style>

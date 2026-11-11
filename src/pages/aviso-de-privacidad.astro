@@ -1,0 +1,35 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../data/site';
+---
+<Base title="Aviso de privacidad" description="Aviso de privacidad sobre el tratamiento de datos personales en el sitio de Nadia Cruz.">
+  <section class="section"><div class="narrow prose">
+    <span class="eyebrow">Legal</span>
+    <h1>Aviso de privacidad</h1>
+    <p><em>Plantilla base conforme a la Ley Federal de Protección de Datos Personales en Posesión de los Particulares. PENDIENTE: revisar con un profesional antes de publicar.</em></p>
+    <h2>Responsable</h2>
+    <p>Nadia Cruz [nombre completo], con domicilio en {site.city}, es responsable del tratamiento de los datos personales que proporciones a través de este sitio. Contacto: <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
+    <h2>Datos que recabo</h2>
+    <p>Nombre, correo electrónico, número de teléfono (si lo proporcionas) e información sobre el documento que deseas corregir, asesorar o maquetar, incluidos los archivos que compartas.</p>
+    <h2>Finalidades</h2>
+    <p>Responder a tus solicitudes, elaborar cotizaciones, prestar los servicios contratados, emitir facturas y dar seguimiento a la relación profesional. No utilizo tus datos con fines publicitarios sin tu consentimiento.</p>
+    <h2>Confidencialidad de tus documentos</h2>
+    <p>Los textos que compartes se usan exclusivamente para prestar el servicio acordado. No se comparten con terceros (salvo las herramientas de verificación que autorices) ni se usan para entrenar herramientas o sistemas, y pueden eliminarse al concluir el trabajo si así lo solicitas.</p>
+    <h2 id="herramientas">Revisión de plagio e IA: herramientas externas</h2>
+    <p>Si contratas la revisión de plagio y uso de IA, tu texto se analiza con herramientas comerciales de terceros: Copyleaks y GPTZero y, en la prevalidación para revista, iThenticate (Turnitin). Estos proveedores pueden procesar el documento en servidores ubicados fuera de México. Para ello:</p>
+    <ul>
+      <li>Te pido tu consentimiento expreso antes de subir el texto a cualquier herramienta.</li>
+      <li>Solo acepto textos de su autor o de quien acredite su autorización por escrito.</li>
+      <li>Configuro las herramientas para que tu documento no se añada a sus repositorios ni bases de comparación.</li>
+      <li>Elimino el archivo de las herramientas y de mis equipos al cerrar el encargo, y te lo confirmo por correo.</li>
+      <li>El informe resultante se entrega únicamente a quien contrató el servicio.</li>
+    </ul>
+    <p>Tus textos son obra tuya conforme a la Ley Federal del Derecho de Autor: no los conservo, reutilizo ni comparto.</p>
+    <h2>Transferencias</h2>
+    <p>Tus datos no se transfieren a terceros, salvo a los proveedores tecnológicos necesarios para operar este sitio, el formulario de contacto y, si lo autorizas, las herramientas de verificación de originalidad descritas arriba, o cuando lo exija la ley.</p>
+    <h2>Derechos ARCO</h2>
+    <p>Puedes solicitar el acceso, la rectificación, la cancelación u oposición al tratamiento de tus datos, así como revocar tu consentimiento, escribiendo a <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
+    <h2>Cambios a este aviso</h2>
+    <p>Cualquier modificación se publicará en esta página. Última actualización: [fecha].</p>
+  </div></section>
+</Base>

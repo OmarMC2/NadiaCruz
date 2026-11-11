@@ -1,0 +1,47 @@
+---
+import { site, services } from '../data/site';
+const year = new Date().getFullYear();
+---
+<footer class="footer">
+  <div class="wrap footer__grid">
+    <div>
+      <p class="footer__name">Nadia Cruz</p>
+      <p>Corrección de estilo, asesoría estructural y maquetación de textos académicos. Trabajo a distancia con estudiantes, investigadores e instituciones de todo el mundo hispanohablante.</p>
+    </div>
+    <nav aria-label="Servicios">
+      <p class="footer__h">Servicios</p>
+      <ul>{services.map((s) => <li><a href={`/servicios/${s.slug}/`}>{s.short}</a></li>)}</ul>
+    </nav>
+    <nav aria-label="Sitio">
+      <p class="footer__h">Sitio</p>
+      <ul>
+        <li><a href="/como-trabajo/">Cómo trabajo</a></li>
+        <li><a href="/sobre-mi/">Sobre mí</a></li>
+        <li><a href="/blog/">Blog</a></li>
+        <li><a href="/contacto/">Contacto</a></li>
+      </ul>
+    </nav>
+    <div>
+      <p class="footer__h">Escríbeme</p>
+      <ul>
+        <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
+        <li><a href={`https://wa.me/${site.whatsapp}`} rel="noopener">WhatsApp</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap footer__legal">
+    <span>© {year} Nadia Cruz</span>
+    <a href="/aviso-de-privacidad/">Aviso de privacidad</a>
+  </div>
+</footer>
+<style>
+  .footer { background: var(--ink); color: #d9dce3; padding-block: 3.5rem 2rem; margin-top: 0; font-size: 1rem; }
+  .footer a { color: #fff; text-decoration: none; }
+  .footer a:hover { text-decoration: underline; }
+  .footer__grid { display: grid; gap: 2rem; }
+  @media (min-width: 52rem) { .footer__grid { grid-template-columns: 2fr 1fr 1fr 1.3fr; } }
+  .footer__name { font-family: var(--serif); font-size: 1.5rem; color: #fff; margin-bottom: .5rem; }
+  .footer__h { font-weight: 600; color: #fff; margin-bottom: .6rem; letter-spacing: .08em; text-transform: uppercase; font-size: .8rem; }
+  ul { list-style: none; padding: 0; margin: 0; display: grid; gap: .4rem; }
+  .footer__legal { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem; border-top: 1px solid rgb(255 255 255 / .12); margin-top: 2.5rem; padding-top: 1.5rem; font-size: .9rem; }
+</style>

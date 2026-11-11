@@ -1,0 +1,116 @@
+---
+import Base from '../../layouts/Base.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import CTA from '../../components/CTA.astro';
+import { services, site } from '../../data/site';
+import { details } from '../../data/serviceDetails';
+
+export function getStaticPaths() {
+  return services.map((s) => ({ params: { slug: s.slug }, props: { service: s } }));
+}
+const { service } = Astro.props;
+const d = details[service.slug];
+const url = new URL(`/servicios/${service.slug}/`, Astro.site).href;
+const crumbs = [{ href: '/servicios/', label: 'Servicios' }, { href: `/servicios/${service.slug}/`, label: service.short }];
+const others = services.filter((s) => s.slug !== service.slug);
+const schema = [
+  {
+    '@context': 'https://schema.org', '@type': 'Service', name: service.title, description: d.metaDescription, url,
+    serviceType: service.title, inLanguage: 'es', areaServed: 'Hispanoamérica',
+    provider: { '@id': `${site.url}/#negocio` },
+  },
+  {
+    '@context': 'https://schema.org', '@type': 'FAQPage',
+    mainEntity: d.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+  },
+];
+---
+<Base title={d.metaTitle} description={d.metaDescription} breadcrumbs={crumbs} schema={schema}>
+  <section class="section" style="padding-bottom:2rem">
+    <div class="wrap">
+      <Breadcrumbs items={crumbs} />
+      <span class="eyebrow">Servicio</span>
+      <h1>{service.title}</h1>
+      <p class="lead">{service.lead}</p>
+      <div class="actions"><a href={`/contacto/?servicio=${service.slug}`} class="btn btn--primary">Cotizar este servicio</a></div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:1rem">
+    <div class="wrap layout">
+      <div class="prose">
+        {d.intro.map((p) => <p>{p}</p>)}
+        <h2>Qué incluye</h2>
+        <div class="includes">
+          {d.includes.map((i) => (<div><h3>{i.title}</h3><p>{i.text}</p></div>))}
+        </div>
+        <h2>Qué no incluye</h2>
+        <ul>{d.excludes.map((e) => <li>{e}</li>)}</ul>
+        <h2>Qué recibes</h2>
+        <ul class="checklist">{d.deliverables.map((e) => <li>{e}</li>)}</ul>
+        <h2>¿Cuánto cuesta?</h2>
+        <p>{d.pricing}</p>
+        {d.packages && (
+          <div class="packages">
+            {d.packages.map((k) => (
+              <div class="pkg">
+                <h3>{k.name}</h3>
+                <p class="who">{k.who}</p>
+                <p class="inc">{k.includes}</p>
+                <dl>
+                  {k.prices.map(([label, price]) => <div><dt>{label}</dt><dd>${price} MXN</dd></div>)}
+                  <div><dt>Entrega</dt><dd>{k.delivery}</dd></div>
+                </dl>
+              </div>
+            ))}
+          </div>
+        )}
+        {d.packagesNote && <p class="note">{d.packagesNote}</p>}
+        <p><a href={`/contacto/?servicio=${service.slug}`}>Pide tu cotización sin compromiso →</a></p>
+        <h2>Preguntas frecuentes</h2>
+        {d.faq.map((f) => (<details><summary>{f.q}</summary><div><p>{f.a}</p></div></details>))}
+        {d.notice && (
+          <aside class="notice" aria-labelledby="aviso-limitaciones">
+            <h2 id="aviso-limitaciones">Aviso de limitaciones</h2>
+            <p>{d.notice}</p>
+          </aside>
+        )}
+      </div>
+      <aside class="aside">
+        <div class="card">
+          <p class="eyebrow">Ideal para</p>
+          <ul class="checklist">{service.for.map((f) => <li>{f}</li>)}</ul>
+        </div>
+        <div class="card">
+          <p class="eyebrow">También te puede servir</p>
+          <ul class="plain">{others.map((o) => <li><a href={`/servicios/${o.slug}/`}>{o.title}</a></li>)}</ul>
+        </div>
+      </aside>
+    </div>
+  </section>
+  <CTA />
+</Base>
+<style>
+  .layout { display: grid; gap: 3rem; grid-template-columns: minmax(0, 1fr); }
+  @media (min-width: 60rem) { .layout { grid-template-columns: minmax(0, 1fr) 20rem; } .aside { position: sticky; top: 6rem; align-self: start; } }
+  .aside { display: grid; gap: 1.2rem; }
+  .aside .card { padding: 1.4rem; font-size: 1rem; }
+  .includes { display: grid; gap: 1.2rem 2rem; }
+  @media (min-width: 40rem) { .includes { grid-template-columns: 1fr 1fr; } }
+  .includes h3 { font-size: 1.1rem; margin: 0 0 .3rem; }
+  .includes p { font-size: 1rem; color: var(--ink-2); margin: 0; }
+  .packages { display: grid; gap: 1rem; margin: 1.5rem 0; }
+  .pkg { background: #fffdf9; border: 1px solid var(--rule); border-radius: var(--radius); padding: 1.3rem 1.4rem; }
+  .pkg h3 { margin: 0 0 .3rem; font-size: 1.2rem; }
+  .who { font-weight: 600; font-size: .95rem; margin: 0 0 .4rem; }
+  .inc { font-size: .92rem; color: var(--ink-2); margin: 0 0 .9rem; }
+  .pkg dl { margin: 0; display: grid; gap: .3rem; border-top: 1px solid var(--rule); padding-top: .8rem; }
+  .pkg dl div { display: flex; justify-content: space-between; gap: 1rem; font-size: .95rem; }
+  .pkg dt { color: var(--ink-2); }
+  .pkg dd { margin: 0; font-weight: 600; font-variant-numeric: tabular-nums; text-align: right; }
+  .note { font-size: .95rem; color: var(--ink-2); }
+  .notice { margin-top: 3rem; padding: 1.4rem 1.6rem; border: 1px solid var(--rule); border-left: 3px solid var(--accent); border-radius: 6px; background: var(--paper-2); font-size: .95rem; color: var(--ink-2); }
+  .notice h2 { font-size: 1.15rem; margin: 0 0 .5rem; color: var(--ink); }
+  .notice p { margin: 0; }
+  .plain { list-style: none; padding: 0; margin: 0; display: grid; gap: .6rem; }
+</style>

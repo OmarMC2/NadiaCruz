@@ -1,0 +1,9 @@
+---
+const { items } = Astro.props as { items: { href: string; label: string }[] };
+---
+<nav class="breadcrumbs" aria-label="Ruta de navegación">
+  <ol>
+    <li><a href="/">Inicio</a></li>
+    {items.map((i, idx) => <li>{idx === items.length - 1 ? <span aria-current="page">{i.label}</span> : <a href={i.href}>{i.label}</a>}</li>)}
+  </ol>
+</nav>

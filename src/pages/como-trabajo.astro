@@ -1,0 +1,41 @@
+---
+import Base from '../layouts/Base.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import CTA from '../components/CTA.astro';
+const crumbs = [{ href: '/como-trabajo/', label: 'Cómo trabajo' }];
+const faq = [
+  { q: '¿Cómo calculas el precio?', a: 'Según la extensión del texto, su estado y el plazo de entrega. Siempre te doy un precio cerrado antes de empezar, sin sorpresas.' },
+  { q: '¿Cómo se paga?', a: 'Por transferencia bancaria o PayPal. En proyectos grandes, el pago puede dividirse en un anticipo del 50 % y el resto al entregar.' }, // PENDIENTE confirmar
+  { q: '¿Emites factura?', a: 'Sí, puedo emitir factura (CFDI). Solicítala al aceptar la cotización.' }, // PENDIENTE confirmar
+  { q: '¿Trabajas con estudiantes fuera de México?', a: 'Sí. Todo el proceso es en línea, así que trabajo con personas de cualquier país hispanohablante.' },
+  { q: '¿En qué formatos recibes los textos?', a: 'Principalmente Word (.docx) y Google Docs. Si trabajas en otro formato, consúltame.' },
+  { q: '¿Qué pasa si no estoy de acuerdo con un cambio?', a: 'Lo rechazas. Trabajo en control de cambios precisamente para que tú tengas la última palabra. Si tienes dudas sobre alguna corrección, te explico el motivo.' },
+  { q: '¿Puedes trabajar con urgencia?', a: 'Cuando mi agenda lo permite, sí, con un cargo adicional por plazo urgente. Escríbeme cuanto antes para apartar tu fecha.' },
+  { q: '¿Es ético contratar una corrección de estilo para mi tesis?', a: 'Sí. La corrección de estilo es una práctica habitual en el mundo académico y editorial: no altera tus ideas, tus datos ni tu autoría. Aun así, te recomiendo revisar el reglamento de tu institución y comentarlo con tu asesor.' },
+];
+const schema = [{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) }];
+---
+<Base title="Cómo trabajo: proceso, plazos y preguntas frecuentes" description="Así es el proceso para tu texto académico: cotización en 24 horas, precio cerrado, control de cambios y una ronda de revisión." breadcrumbs={crumbs} schema={schema}>
+  <section class="section">
+    <div class="narrow">
+      <Breadcrumbs items={crumbs} />
+      <span class="eyebrow">Cómo trabajo</span>
+      <h1>Un proceso claro, sin sorpresas</h1>
+      <p class="lead">Sabrás desde el principio cuánto cuesta, cuándo lo recibes y qué vas a recibir.</p>
+      <div class="prose">
+        <h2>1. Me envías tu texto</h2>
+        <p>Escríbeme desde el <a href="/contacto/">formulario de contacto</a> con lo básico: qué tipo de texto es, cuántas páginas tiene, qué servicio te interesa y para cuándo lo necesitas. Si puedes, adjunta el documento o una muestra de 5 a 10 páginas, junto con los lineamientos de tu institución o revista.</p>
+        <h2>2. Recibes tu cotización</h2>
+        <p>En menos de 24 horas hábiles te envío un precio cerrado y una fecha de entrega. Si aceptas, aparto tu lugar en mi agenda.</p>
+        <h2>3. Trabajo tu documento</h2>
+        <p>Corrijo, asesoro o maqueto según lo acordado. En la corrección y la asesoría trabajo con control de cambios y comentarios al margen, para que veas cada intervención y entiendas su motivo.</p>
+        <h2>4. Entrega y revisión</h2>
+        <p>Recibes los archivos finales en la fecha acordada. Todos los servicios incluyen una ronda para resolver dudas o hacer ajustes.</p>
+        <blockquote>Tu texto es confidencial. Solo lo uso para el trabajo acordado y, si lo solicitas, firmo un acuerdo de confidencialidad.</blockquote>
+        <h2 id="preguntas-frecuentes">Preguntas frecuentes</h2>
+        {faq.map((f) => (<details><summary>{f.q}</summary><div><p>{f.a}</p></div></details>))}
+      </div>
+    </div>
+  </section>
+  <CTA />
+</Base>

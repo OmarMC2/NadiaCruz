@@ -1,0 +1,118 @@
+---
+import Base from '../layouts/Base.astro';
+import ProofSample from '../components/ProofSample.astro';
+import CTA from '../components/CTA.astro';
+import { site, services } from '../data/site';
+import { getCollection } from 'astro:content';
+const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort((a, b) => +b.data.date - +a.data.date).slice(0, 3);
+const fmt = new Intl.DateTimeFormat('es-MX', { dateStyle: 'long' });
+const schema = [{ '@context': 'https://schema.org', '@type': 'WebSite', name: 'Nadia Cruz', url: site.url, inLanguage: 'es-MX' }];
+---
+<Base title={site.title} description={site.description} schema={schema}>
+  <section class="hero">
+    <div class="wrap hero__grid">
+      <div>
+        <span class="eyebrow">Correctora de estilo académica</span>
+        <h1>Tu investigación merece un texto <em>a su altura</em>.</h1>
+        <p class="lead">Corrijo, ordeno, doy formato y reviso la originalidad de tesis, artículos y ensayos para que tu jurado, asesor o revista lean tus ideas, no tus errores.</p>
+        <div class="actions">
+          <a href="/contacto/" class="btn btn--primary">Pide tu cotización gratis</a>
+          <a href="/servicios/" class="btn">Ver servicios</a>
+        </div>
+        <ul class="hero__facts">
+          <li>Respuesta en 24 h hábiles</li>
+          <li>MLA, APA, Chicago u otro </li>
+          <li>Confidencialidad total</li>
+          <li>Revisión de plagio e IA</li>
+        </ul>
+      </div>
+      <ProofSample />
+    </div>
+  </section>
+
+  <section class="section section--alt" aria-labelledby="servicios">
+    <div class="wrap">
+      <span class="eyebrow">Servicios</span>
+      <h2 id="servicios">Cuatro maneras de ayudarte con tu texto</h2>
+      <div class="grid grid--2" style="margin-top:2rem">
+        {services.map((s, i) => (
+          <article class="card card--link">
+            <p class="num">0{i + 1}</p>
+            <h3><a href={`/servicios/${s.slug}/`}>{s.title}</a></h3>
+            <p>{s.summary}</p>
+            <span class="more">Conocer el servicio →</span>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap grid grid--2" style="align-items:center; gap:3rem">
+      <div>
+        <span class="eyebrow">Por qué importa</span>
+        <h2>Un buen argumento mal escrito pierde la mitad de su fuerza</h2>
+        <p>Los sinodales y dictaminadores leen cientos de páginas. Un texto con errores, párrafos confusos o una estructura que no avanza se vuelve cuesta arriba, y eso se nota en la evaluación.</p>
+        <p>Mi trabajo es que el lector se concentre en lo que de verdad importa: tus datos, tu análisis y tus conclusiones.</p>
+      </div>
+      <ul class="checklist big">
+        <li><strong>Respeto tu voz.</strong> No reescribo tu tesis: la pulo para que suene a ti, pero mejor.</li>
+        <li><strong>Trabajo en control de cambios.</strong> Ves cada ajuste y decides qué aceptar.</li>
+        <li><strong>Conozco el género académico.</strong> Registro, citación, terminología y lineamientos institucionales.</li>
+        <li><strong>Te explico el porqué.</strong> Los comentarios te ayudan a escribir mejor el siguiente capítulo.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section--alt" aria-labelledby="proceso">
+    <div class="wrap">
+      <span class="eyebrow">Cómo trabajo</span>
+      <h2 id="proceso">De tu borrador al documento final, en cuatro pasos</h2>
+      <ol class="steps">
+        <li><h3>Me envías tu texto</h3><p>O una muestra, junto con tu fecha de entrega y los lineamientos que debes seguir.</p></li>
+        <li><h3>Recibes tu cotización</h3><p>Precio cerrado y fecha de entrega, en menos de 24 horas hábiles.</p></li>
+        <li><h3>Trabajo tu documento</h3><p>Con control de cambios y comentarios al margen que explican cada decisión.</p></li>
+        <li><h3>Revisamos juntos</h3><p>Resuelvo tus dudas sobre los cambios. Incluye una ronda de revisión.</p></li>
+      </ol>
+      <p><a href="/como-trabajo/">Ver el proceso completo y las preguntas frecuentes →</a></p>
+    </div>
+  </section>
+
+  {posts.length > 0 && (
+    <section class="section" aria-labelledby="blog">
+      <div class="wrap">
+        <span class="eyebrow">Blog</span>
+        <h2 id="blog">Recursos para escribir mejor tu tesis</h2>
+        <div class="grid grid--3" style="margin-top:2rem">
+          {posts.map((p) => (
+            <article class="card card--link">
+              <p class="meta"><time datetime={p.data.date.toISOString()}>{fmt.format(p.data.date)}</time></p>
+              <h3><a href={`/blog/${p.id}/`}>{p.data.title}</a></h3>
+              <p>{p.data.description}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <CTA />
+</Base>
+<style>
+  .hero { padding-block: clamp(3rem, 8vw, 6rem); }
+  .hero__grid { display: grid; gap: 3rem; align-items: center; }
+  @media (min-width: 60rem) { .hero__grid { grid-template-columns: 1.15fr 1fr; } }
+  h1 em { font-style: italic; color: var(--accent); font-variation-settings: 'opsz' 144; }
+  .hero__facts { list-style: none; padding: 0; margin: 2rem 0 0; display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; font-size: .95rem; color: var(--ink-2); }
+  .hero__facts li::before { content: '•'; color: var(--accent); margin-right: .5rem; }
+  .num { font-family: var(--serif); font-size: 2rem; color: var(--accent); margin-bottom: .5rem; line-height: 1; }
+  .more { font-weight: 600; color: var(--accent-ink); font-size: .95rem; }
+  .meta { font-size: .9rem; color: var(--ink-2); margin-bottom: .5rem; }
+  .big li { margin-bottom: 1.1rem; }
+  .steps { list-style: none; padding: 0; margin: 2rem 0; display: grid; gap: 1.5rem; counter-reset: s; }
+  @media (min-width: 52rem) { .steps { grid-template-columns: repeat(4, 1fr); } }
+  .steps li { counter-increment: s; border-top: 2px solid var(--ink); padding-top: 1rem; }
+  .steps li::before { content: counter(s, decimal-leading-zero); font-family: var(--serif); color: var(--accent); font-size: 1.1rem; }
+  .steps h3 { margin: .4rem 0 .5rem; font-size: 1.2rem; }
+  .steps p { font-size: 1rem; color: var(--ink-2); }
+</style>

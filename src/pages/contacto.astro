@@ -1,0 +1,67 @@
+---
+import Base from '../layouts/Base.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import { site, services } from '../data/site';
+const crumbs = [{ href: '/contacto/', label: 'Contacto' }];
+const thanks = new URL('/gracias/', Astro.site).href;
+---
+<Base title="Contacto y cotización" description="Pide una cotización sin compromiso para corregir, asesorar o maquetar tu tesis, artículo o ensayo. Respuesta en menos de 24 horas hábiles." breadcrumbs={crumbs}>
+  <section class="section">
+    <div class="wrap contact">
+      <div>
+        <Breadcrumbs items={crumbs} />
+        <span class="eyebrow">Contacto</span>
+        <h1>Cuéntame sobre tu texto</h1>
+        <p class="lead">Te respondo con una cotización cerrada en menos de 24 horas hábiles. Sin compromiso.</p>
+        <div class="direct">
+          <p><strong>¿Prefieres escribir directamente?</strong></p>
+          <p><a href={`mailto:${site.email}`}>{site.email}</a><br /><a href={`https://wa.me/${site.whatsapp}?text=${encodeURIComponent('Hola, Nadia. Me interesa cotizar un servicio para mi texto.')}`} rel="noopener">Escríbeme por WhatsApp</a></p>
+          <p class="small">Si tu documento pesa mucho, envíalo por correo o compárteme un enlace de Google Drive o OneDrive.</p>
+        </div>
+      </div>
+      <form class="card" method="POST" action={site.formAction}>
+        <input type="hidden" name="access_key" value={site.formKey} />
+        <input type="hidden" name="subject" value="Nueva solicitud de cotización desde el sitio" />
+        <input type="hidden" name="redirect" value={thanks} />
+        <!-- Con plan gratuito de Web3Forms no se pueden adjuntar archivos: se pide un enlace. Con Netlify Forms sí se puede añadir <input type="file">. -->
+        <input type="checkbox" name="botcheck" class="visually-hidden" tabindex="-1" autocomplete="off" />
+        <div class="field"><label for="nombre">Nombre</label><input id="nombre" name="nombre" required autocomplete="name" /></div>
+        <div class="field"><label for="email">Correo electrónico</label><input id="email" name="email" type="email" required autocomplete="email" /></div>
+        <div class="field">
+          <label for="servicio">Servicio que te interesa</label>
+          <select id="servicio" name="servicio">
+            {services.map((s) => <option value={s.slug}>{s.title}</option>)}
+            <option value="varios">Más de uno / no estoy seguro</option>
+          </select>
+        </div>
+        <div class="row2">
+          <div class="field"><label for="tipo">Tipo de texto</label>
+            <select id="tipo" name="tipo"><option>Tesis de licenciatura</option><option>Tesis de maestría</option><option>Tesis de doctorado</option><option>Artículo académico</option><option>Ensayo</option><option>Libro o capítulo</option><option>Otro</option></select>
+          </div>
+          <div class="field"><label for="paginas">Páginas aprox.</label><input id="paginas" name="paginas" inputmode="numeric" /></div>
+        </div>
+        <div class="field"><label for="fecha">¿Para cuándo lo necesitas?</label><input id="fecha" name="fecha" type="date" /></div>
+        <div class="field"><label for="enlace">Enlace a tu documento (opcional)</label><input id="enlace" name="enlace" type="url" placeholder="Google Drive, OneDrive o Dropbox" /></div>
+        <div class="field"><label for="mensaje">Cuéntame más</label><textarea id="mensaje" name="mensaje" placeholder="Tema, normas de citación, lineamientos de tu institución, lo que te preocupa del texto…"></textarea></div>
+        <label class="consent" id="consent-ia" hidden><input type="checkbox" name="autorizo_herramientas" /> <span>Soy autor del texto (o tengo su autorización por escrito) y autorizo analizarlo con herramientas externas de similitud e IA, según el <a href="/aviso-de-privacidad/#herramientas">aviso de privacidad</a>.</span></label>
+        <label class="consent"><input type="checkbox" name="acepto_aviso" required /> <span>He leído y acepto el <a href="/aviso-de-privacidad/">aviso de privacidad</a>.</span></label>
+        <button class="btn btn--primary" type="submit">Enviar solicitud</button>
+      </form>
+    </div>
+  </section>
+</Base>
+<script is:inline>
+  (function(){var s=new URLSearchParams(location.search).get('servicio');var el=document.getElementById('servicio');if(s&&el.querySelector('option[value="'+s+'"]'))el.value=s;
+  var c=document.getElementById('consent-ia'),cb=c.querySelector('input');function u(){var on=el.value==='revision-de-plagio-e-ia';c.hidden=!on;cb.required=on;}el.addEventListener('change',u);u();})();
+</script>
+<style>
+  .contact { display: grid; gap: 3rem; }
+  @media (min-width: 60rem) { .contact { grid-template-columns: 1fr 1.1fr; align-items: start; } }
+  .direct { margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--rule); }
+  .small { font-size: .95rem; color: var(--ink-2); }
+  .row2 { display: grid; gap: 0 1rem; }
+  @media (min-width: 36rem) { .row2 { grid-template-columns: 1.6fr 1fr; } }
+  .consent { display: flex; gap: .6rem; align-items: flex-start; font-weight: 400; margin: .4rem 0 1.4rem; }
+  .consent input { width: auto; margin-top: .3rem; }
+  button { width: 100%; justify-content: center; }
+</style>
