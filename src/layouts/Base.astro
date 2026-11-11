@@ -59,6 +59,7 @@ const graph = [business, ...(crumbs ? [crumbs] : []), ...schema];
 <html lang="es-MX">
   <head>
     <meta charset="utf-8" />
+    <script is:inline>document.documentElement.classList.add('js')</script>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
@@ -89,5 +90,28 @@ const graph = [business, ...(crumbs ? [crumbs] : []), ...schema];
     <Header />
     <main id="contenido"><slot /></main>
     <Footer />
+    <script>
+      // Aparición suave al hacer scroll y sombra del encabezado. Respeta "reducir movimiento".
+      const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const root = document.documentElement;
+      const onScroll = () => root.classList.toggle('is-scrolled', scrollY > 8);
+      addEventListener('scroll', onScroll, { passive: true }); onScroll();
+      const sel = 'main > :not(:first-child) :is(h2, .eyebrow, .lead), .card, .steps > li, .featured, .ask, .creds, .prose > :is(h2, details), .related, .more-posts, .list > .row, .includes > div, .pkg';
+      const els = [...document.querySelectorAll(sel)].filter((el) => !el.closest('[data-reveal]'));
+      if (!reduce && 'IntersectionObserver' in window) {
+        const io = new IntersectionObserver((entries) => entries.forEach((e) => {
+          if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
+        }), { rootMargin: '0px 0px -10% 0px', threshold: 0.15 });
+        document.querySelectorAll('.proof').forEach((el) => io.observe(el));
+        els.forEach((el) => {
+          const sibs = [...(el.parentElement?.children ?? [])].filter((c) => c.matches(sel));
+          el.style.setProperty('--d', `${Math.min(sibs.indexOf(el), 6) * 0.07}s`);
+          el.dataset.reveal = '';
+          io.observe(el);
+        });
+      } else {
+        document.querySelectorAll('.proof').forEach((el) => el.classList.add('is-in'));
+      }
+    </script>
   </body>
 </html>
