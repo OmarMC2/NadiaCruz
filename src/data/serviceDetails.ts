@@ -45,6 +45,7 @@ export const details: Record<string, Detail> = {
     faq: [
       { q: '¿Cuál es la diferencia entre corrección de estilo y corrección ortotipográfica?', a: 'La ortotipográfica atiende errores de ortografía, puntuación y tipografía. La de estilo va más allá: mejora la claridad, la sintaxis, el léxico y la fluidez. En mis servicios de corrección de estilo siempre incluyo también la ortotipográfica.' },
       { q: '¿Cuánto tiempo tardas en corregir una tesis?', a: 'Depende de la extensión y del estado del texto. Como referencia, una tesis de licenciatura de unas 100 páginas suele tomar entre 7 y 10 días hábiles. Si tienes una fecha límite cercana, dímelo al pedir tu cotización y lo revisamos.' },
+      { q: '¿Corriges textos de cualquier disciplina?', a: 'Me especializo en ciencias sociales, humanidades y textos de divulgación. En otras áreas, como ciencias de la salud, exactas o ingenierías, corrijo la redacción, la estructura y el formato; el contenido disciplinar lo validan tú y tu asesor.' },
       { q: '¿Corriges textos en inglés?', a: 'Me especializo en textos en español. Si tu artículo está en otro idioma, puedo recomendarte a un colega de confianza.' },
       { q: '¿Mi texto está seguro contigo?', a: 'Sí. Tu documento solo se usa para el trabajo acordado, no lo comparto con terceros y lo elimino al terminar.' },
     ],

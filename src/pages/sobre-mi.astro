@@ -6,7 +6,7 @@ import { site } from '../data/site';
 const crumbs = [{ href: '/sobre-mi/', label: 'Sobre mí' }];
 const schema = [{
   '@context': 'https://schema.org', '@type': 'ProfilePage',
-  mainEntity: { '@type': 'Person', '@id': `${site.url}/#nadia`, name: 'Nadia Cruz', jobTitle: 'Correctora de estilo académica', url: `${site.url}/sobre-mi/`, knowsAbout: ['Corrección de estilo', 'Redacción académica', 'Argumentación', 'Maquetación editorial', 'Normas APA'],
+  mainEntity: { '@type': 'Person', '@id': `${site.url}/#nadia`, name: 'Nadia Cruz', jobTitle: 'Correctora de estilo académica', url: `${site.url}/sobre-mi/`, knowsAbout: ['Corrección de estilo', 'Redacción académica', 'Argumentación', 'Maquetación editorial', 'Normas APA', 'Ciencias sociales', 'Humanidades', 'Divulgación científica'],
     alumniOf: { '@type': 'CollegeOrUniversity', name: 'Universidad Nacional Autónoma de México (UNAM)', sameAs: 'https://www.unam.mx' },
     hasCredential: [
       { '@type': 'EducationalOccupationalCredential', credentialCategory: 'degree', name: 'Licenciatura en Lengua y Literaturas Hispánicas', recognizedBy: { '@type': 'CollegeOrUniversity', name: 'Facultad de Filosofía y Letras, UNAM' } },
@@ -39,7 +39,8 @@ const schema = [{
             <li><strong>Rigor.</strong> Sigo la normativa de la Real Academia Española, las normas de citación que te pidan y los lineamientos de tu institución.</li>
             <li><strong>Honestidad.</strong> Si veo que tu texto necesita otra cosa, te lo digo antes de cobrarte por algo que no te sirve.</li>
           </ul>
-          <!-- PENDIENTE: sección «Áreas en las que trabajo con más frecuencia» (p. ej., ciencias sociales, humanidades, educación). Añadir cuando Nadia las confirme. -->
+          <h2>Áreas en las que me especializo</h2>
+          <p>Me especializo en textos de <strong>ciencias sociales</strong>, <strong>humanidades</strong> y <strong>divulgación</strong>. También corrijo textos de otras áreas, como ciencias de la salud, exactas o ingenierías. En ellos atiendo la redacción, la estructura y el formato, no el contenido disciplinar: ese lo validan tú y tu asesor.</p>
         </div>
       </div>
       <figure class="photo">
