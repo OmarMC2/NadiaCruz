@@ -5,16 +5,16 @@ export const site = {
   tagline: 'Corrección de estilo para textos académicos',
   description:
     'Corrección de estilo, asesoría estructural, maquetación y revisión de originalidad de tesis, artículos y ensayos académicos.',
-  url: 'https://www.nadiacruz.mx', // PENDIENTE: dominio definitivo
-  email: 'hola@nadiacruz.mx', // PENDIENTE
+  url: 'https://www.nadiacruz.com', // Dominio definitivo
+  email: 'hola@nadiacruz.com', // PENDIENTE
   whatsapp: '520000000000', // PENDIENTE: número con lada, sin signos
   city: 'Ciudad de México', // PENDIENTE
   country: 'MX',
   // Servicio de formularios sin servidor (Web3Forms, Formspree o Netlify Forms).
   formAction: 'https://api.web3forms.com/submit',
-  formKey: 'PENDIENTE-CLAVE-WEB3FORMS',
+  formKey: '1d97bdcc-5904-413a-bf2e-b629fe1e8420',
   // Analítica sin cookies. Deja vacío para desactivarla.
-  // Plausible: { provider: 'plausible', domain: 'nadiacruz.mx' }
+  // Plausible: { provider: 'plausible', domain: 'nadiacruz.com' }
   // Umami: { provider: 'umami', src: 'https://tu-umami/script.js', id: 'UUID' }
   analytics: null as null | { provider: 'plausible'; domain: string } | { provider: 'umami'; src: string; id: string },
   social: {

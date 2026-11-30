@@ -3,7 +3,7 @@ import sitemap from '@astrojs/sitemap';
 
 // Cambia esta URL por el dominio definitivo antes de publicar.
 export default defineConfig({
-  site: 'https://www.nadiacruz.mx',
+  site: 'https://www.nadiacruz.com',
   trailingSlash: 'always',
   build: { inlineStylesheets: 'always' },
   integrations: [

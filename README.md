@@ -32,9 +32,9 @@ npm run build    # genera dist/
 | `/contacto/`, `/aviso-de-privacidad/`, `/gracias/` (noindex), 404 | |
 
 ## Pendiente antes de publicar
-1. Dominio definitivo: cambiar en `astro.config.mjs`, `src/data/site.ts` y `public/robots.txt`.
+1. Dominio: ya configurado como `www.nadiacruz.com` en `astro.config.mjs`, `src/data/site.ts` y `public/robots.txt`. En Cloudflare, redirigir `nadiacruz.com` (sin www) a `www.nadiacruz.com`.
 2. Correo, WhatsApp y ciudad en `src/data/site.ts`.
-3. Formulario: crear cuenta gratuita en web3forms.com con el correo de Nadia y pegar la clave en `formKey`.
+3. Formulario: la clave de Web3Forms ya está en `formKey` (`src/data/site.ts`). Tras publicar, enviar una solicitud de prueba y confirmar que llega al correo y redirige a `/gracias/` (la redirección usa el dominio de `astro.config.mjs`).
 4. Sobre mí: biografía real, formación, áreas de especialidad y foto vertical (4:5).
 5. Confirmar: formas de pago, si emite factura (CFDI), plazos tipo, estilos de citación que domina.
 6. Aviso de privacidad: nombre completo y fecha; revisión legal.
