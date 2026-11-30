@@ -6,11 +6,13 @@ export const site = {
   description:
     'Corrección de estilo, asesoría estructural, maquetación y revisión de originalidad de tesis, artículos y ensayos académicos.',
   url: 'https://www.nadiacruz.com', // Dominio definitivo
-  email: 'hola@nadiacruz.com', // PENDIENTE
+  // Correo solo para el aviso de privacidad (derechos ARCO); no se muestra en el resto del sitio.
+  privacyEmail: 'adi.cor130@gmail.com',
   whatsapp: '525613939451',
   // Enlace del botón de WhatsApp, con mensaje prellenado.
   whatsappLink: 'https://wa.me/525613939451?text=Hola%2C%20Nadia.%20Me%20gustar%C3%ADa%20cotizar%20un%20servicio%20editorial%20para%20mi%20texto.%20Te%20comparto%20los%20detalles%20y%20una%20muestra%20de%203%20p%C3%A1ginas%20para%20que%20me%20indiques%20disponibilidad%20y%20presupuesto.%0A%0ATipo%20de%20documento%3A%0A%0AServicios%20que%20me%20interesan%3A%0A%0AN%C3%BAmero%20de%20p%C3%A1ginas%20o%20caracteres%3A%0A%0AFecha%20tentativa%20de%20entrega%3A%0A%0AEstoy%20al%20pendiente%20de%20tu%20respuesta.%20%C2%A1Gracias!',
-  city: 'Ciudad de México', // PENDIENTE
+  city: 'Ecatepec de Morelos',
+  region: 'Estado de México',
   country: 'MX',
   // Servicio de formularios sin servidor (Web3Forms, Formspree o Netlify Forms).
   formAction: 'https://api.web3forms.com/submit',

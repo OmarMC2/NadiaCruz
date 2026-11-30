@@ -30,9 +30,8 @@ const business = {
   logo: new URL('/favicon.svg', Astro.site).href,
   image: ogImage,
   description: site.description,
-  email: site.email,
   areaServed: [{ '@type': 'Country', name: 'México' }, { '@type': 'Place', name: 'Hispanoamérica' }],
-  address: { '@type': 'PostalAddress', addressLocality: site.city, addressCountry: site.country },
+  address: { '@type': 'PostalAddress', addressLocality: site.city, addressRegion: site.region, addressCountry: site.country },
   founder: { '@type': 'Person', '@id': `${Astro.site}#nadia`, name: 'Nadia Cruz', jobTitle: 'Correctora de estilo académica' },
   knowsLanguage: 'es',
   hasOfferCatalog: {
