@@ -122,7 +122,7 @@ export const details: Record<string, Detail> = {
     metaDescription:
       'Revisa tu tesis o artículo antes de entregarlo: análisis de similitud, señales de IA e informe interpretado por una correctora académica.',
     intro: [
-      'Antes de entregar tu tesis o de enviar tu artículo a una revista, vale la pena saber qué encontrará quien lo evalúe. Cada vez más instituciones someten los trabajos a detectores de plagio o de inteligencia artificial. Un porcentaje elevado, aunque se deba solo a citas mal referenciadas, puede retrasar tu titulación o tu publicación.',
+      'Antes de entregar tu tesis o de enviar tu artículo a una revista, vale la pena saber qué encontrará quien lo evalúe. Cada vez más instituciones someten los trabajos a detectores de plagio o de inteligencia artificial. Si el informe arroja un índice de similitud alto o atribuye a la IA una parte considerable del texto, tu titulación o tu publicación pueden retrasarse, incluso cuando el problema son solo citas mal referenciadas.',
       'Reviso tu texto con herramientas profesionales que detectan similitudes, así como uso de IA. Sin embargo, el informe automático es solo el punto de partida: leo cada coincidencia, analizo cada fragmento señalado, distingo las citas correctas de lo que sí requiere atención. Al final, te indico con precisión qué corregir para que entregues sin sorpresas.',
     ],
     includes: [
