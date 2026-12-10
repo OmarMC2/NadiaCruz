@@ -66,6 +66,45 @@ const more = (await sortedPosts(getCollection)).filter((p) => p.id !== post.id).
     </div>
   </article>
   <CTA />
+  <script is:inline>
+    // Vuelve interactivas las listas de verificación ("- [ ]") y recuerda lo marcado en este navegador.
+    document.querySelectorAll('.prose .contains-task-list').forEach((list, n) => {
+      const key = 'checklist:' + location.pathname + ':' + n;
+      let saved = [];
+      try { saved = JSON.parse(localStorage.getItem(key) || '[]'); } catch (e) {}
+      const boxes = [];
+      list.querySelectorAll(':scope > .task-list-item').forEach((li, i) => {
+        const box = li.querySelector('input[type="checkbox"]');
+        if (!box) return;
+        const label = document.createElement('label');
+        const text = document.createElement('span');
+        text.className = 'task-text';
+        while (box.nextSibling) text.appendChild(box.nextSibling);
+        box.disabled = false;
+        box.checked = !!saved[i];
+        label.append(box, text);
+        li.replaceChildren(label);
+        boxes.push(box);
+      });
+      if (!boxes.length) return;
+      const progress = document.createElement('div');
+      progress.className = 'task-progress';
+      progress.setAttribute('aria-live', 'polite');
+      progress.innerHTML = '<div class="task-progress__bar"><span></span></div><strong></strong>';
+      const card = document.createElement('div');
+      card.className = 'task-card';
+      list.before(card);
+      card.append(list, progress);
+      const update = () => {
+        const done = boxes.filter((b) => b.checked).length;
+        progress.querySelector('span').style.width = (done / boxes.length) * 100 + '%';
+        progress.querySelector('strong').textContent = done === boxes.length ? '¡Lista para entregar!' : done + ' de ' + boxes.length + ' revisados';
+        try { localStorage.setItem(key, JSON.stringify(boxes.map((b) => b.checked))); } catch (e) {}
+      };
+      boxes.forEach((b) => b.addEventListener('change', update));
+      update();
+    });
+  </script>
 </Base>
 <style>
   .byline { color: var(--ink-2); font-size: 1rem; margin-bottom: 2rem; }
