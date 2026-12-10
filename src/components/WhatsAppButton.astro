@@ -1,0 +1,31 @@
+---
+import { site } from '../data/site';
+---
+<a class="wa-float" href={site.whatsappLink} target="_blank" rel="noopener" aria-label="Escríbeme por WhatsApp">
+  <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true" focusable="false">
+    <path fill="currentColor" d="M16.04 3C8.86 3 3.03 8.82 3.03 16c0 2.29.6 4.53 1.74 6.5L3 29l6.68-1.75A12.95 12.95 0 0 0 16.04 29C23.2 29 29 23.18 29 16S23.2 3 16.04 3Zm0 23.73c-1.95 0-3.86-.52-5.53-1.51l-.4-.24-3.96 1.04 1.06-3.86-.26-.4A10.7 10.7 0 0 1 5.3 16c0-5.92 4.82-10.73 10.74-10.73 5.91 0 10.7 4.81 10.7 10.73 0 5.92-4.8 10.73-10.7 10.73Zm5.88-8.03c-.32-.16-1.9-.94-2.2-1.05-.29-.1-.5-.16-.72.16-.21.32-.83 1.05-1.01 1.26-.19.21-.37.24-.7.08-.32-.16-1.35-.5-2.58-1.6-.95-.85-1.6-1.9-1.78-2.22-.19-.32-.02-.5.14-.66.15-.14.32-.37.48-.56.16-.18.21-.32.32-.53.1-.21.05-.4-.03-.56-.08-.16-.72-1.74-.99-2.38-.26-.62-.52-.54-.72-.55h-.61c-.21 0-.56.08-.85.4-.29.32-1.12 1.09-1.12 2.66 0 1.57 1.15 3.09 1.3 3.3.17.21 2.26 3.44 5.46 4.83.76.33 1.36.52 1.82.67.77.24 1.46.2 2.01.12.61-.09 1.9-.78 2.16-1.53.27-.74.27-1.38.19-1.52-.08-.13-.29-.21-.61-.37Z"/>
+  </svg>
+  <span class="wa-float__label">Escríbeme</span>
+</a>
+<style>
+  .wa-float {
+    position: fixed; right: clamp(1rem, 3vw, 1.75rem); bottom: clamp(1rem, 3vw, 1.75rem); z-index: 50;
+    display: inline-flex; align-items: center; gap: .55rem;
+    height: 3.5rem; min-width: 3.5rem; padding: 0 .9rem; border-radius: 999px;
+    background: var(--accent); color: #fff; text-decoration: none;
+    font: 600 1rem/1 var(--sans);
+    border: 3px solid var(--paper);
+    box-shadow: 0 1px 0 var(--rule), 0 14px 30px -12px rgba(29, 36, 51, .45);
+    transition: background .2s, transform .2s, box-shadow .2s;
+  }
+  .wa-float svg { flex: none; width: 1.6rem; height: 1.6rem; }
+  .wa-float:hover { background: var(--accent-ink); color: #fff; transform: translateY(-2px); box-shadow: 0 1px 0 var(--rule), 0 18px 34px -12px rgba(29, 36, 51, .5); }
+  .wa-float:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+  .wa-float__label { padding-right: .2rem; }
+  @media (max-width: 40rem) {
+    .wa-float { padding: 0; justify-content: center; width: 3.5rem; }
+    .wa-float__label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  }
+  @media print { .wa-float { display: none; } }
+  @media (prefers-reduced-motion: reduce) { .wa-float { transition: none; } .wa-float:hover { transform: none; } }
+</style>
