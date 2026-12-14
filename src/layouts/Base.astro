@@ -5,6 +5,7 @@ import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import WhatsAppButton from '../components/WhatsAppButton.astro';
+import Analytics from '@vercel/analytics/astro'
 import { site } from '../data/site';
 
 interface Props {
@@ -55,6 +56,7 @@ const crumbs = breadcrumbs && {
 };
 const graph = [business, ...(crumbs ? [crumbs] : []), ...schema];
 ---
+
 <!doctype html>
 <html lang="es-MX">
   <head>
@@ -84,6 +86,7 @@ const graph = [business, ...(crumbs ? [crumbs] : []), ...schema];
     {site.analytics?.provider === 'plausible' && <script is:inline defer data-domain={site.analytics.domain} src="https://plausible.io/js/script.js"></script>}
     {site.analytics?.provider === 'umami' && <script is:inline defer src={site.analytics.src} data-website-id={site.analytics.id}></script>}
     <script type="application/ld+json" set:html={JSON.stringify(graph.length === 1 ? graph[0] : graph)} />
+    <Analytics />
   </head>
   <body>
     <a class="skip" href="#contenido">Saltar al contenido</a>
